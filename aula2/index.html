@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Idade e Aposentadoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Verificação de Idade e Aposentadoria</h1>
+        
+        <form id="formulario">
+            <div class="form-group">
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+            </div>
+            
+            <div class="form-group">
+                <label for="anoNascimento">Ano de nascimento:</label>
+                <input type="number" id="anoNascimento" name="anoNascimento" 
+                       required min="1900" max="2025" placeholder="Ex: 2000">
+                <div class="erro" id="erroAno">Ano de nascimento inválido</div>
+            </div>
+            
+            <button type="button" onclick="verificarDados()">Verificar</button>
+        </form>
+        
+        <div class="resultado" id="resultado" style="display: none;">
+            <h2>Resultado da Verificação</h2>
+            <p><span class="destaque">Nome:</span> <span id="resultadoNome"></span></p>
+            <p><span class="destaque">Idade:</span> <span id="resultadoIdade"></span> anos</p>
+            <p><span class="destaque">Status:</span> <span id="resultadoStatus"></span></p>
+            <p><span class="destaque">Aposentadoria:</span> <span id="resultadoAposentadoria"></span></p>
+            <p id="observacao" style="color: #2196F3; margin-top: 15px;"></p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
